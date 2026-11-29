@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Serverless PostgreSQL connection pooling</title>
+<desc id="desc">Several serverless function instances connect to a shared transaction pooler, which reuses a smaller group of PostgreSQL backend connections.</desc>
+<rect width="1200" height="675" fill="#f4f7fa"/>
+<rect x="42" y="42" width="1116" height="591" rx="24" fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+<text x="82" y="105" fill="#0b1725" font-family="Arial,sans-serif" font-size="30" font-weight="700">One pooler, many short-lived clients</text>
+<text x="82" y="139" fill="#657284" font-family="Arial,sans-serif" font-size="18">The application pool and the database pooler solve different connection problems.</text>
+<g font-family="Arial,sans-serif">
+<rect x="88" y="205" width="260" height="84" rx="14" fill="#eef5fc" stroke="#8bb9e8" stroke-width="2"/>
+<rect x="88" y="322" width="260" height="84" rx="14" fill="#eef5fc" stroke="#8bb9e8" stroke-width="2"/>
+<rect x="88" y="439" width="260" height="84" rx="14" fill="#eef5fc" stroke="#8bb9e8" stroke-width="2"/>
+<text x="218" y="239" fill="#0b1725" font-size="20" font-weight="700" text-anchor="middle">Function instance A</text>
+<text x="218" y="266" fill="#526174" font-size="15" text-anchor="middle">small local pool</text>
+<text x="218" y="356" fill="#0b1725" font-size="20" font-weight="700" text-anchor="middle">Function instance B</text>
+<text x="218" y="383" fill="#526174" font-size="15" text-anchor="middle">small local pool</text>
+<text x="218" y="473" fill="#0b1725" font-size="20" font-weight="700" text-anchor="middle">Function instance C</text>
+<text x="218" y="500" fill="#526174" font-size="15" text-anchor="middle">small local pool</text>
+<path d="M348 247 H460 Q490 247 490 277 V314 H548" fill="none" stroke="#4d97e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348 364 H548" fill="none" stroke="#4d97e6" stroke-width="5" stroke-linecap="round"/>
+<path d="M348 481 H460 Q490 481 490 451 V414 H548" fill="none" stroke="#4d97e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="548" y="263" width="270" height="202" rx="18" fill="#0b2742"/>
+<text x="683" y="316" fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">Transaction pooler</text>
+<text x="683" y="348" fill="#c5d9ec" font-size="16" text-anchor="middle">reuses backend sessions</text>
+<rect x="590" y="380" width="186" height="46" rx="9" fill="#dcecfb"/>
+<text x="683" y="409" fill="#174f82" font-size="16" font-weight="700" text-anchor="middle">short transactions</text>
+<path d="M818 364 H905" fill="none" stroke="#4d97e6" stroke-width="6" stroke-linecap="round"/>
+<path d="M890 349 L906 364 L890 379" fill="none" stroke="#4d97e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="910" y="263" width="190" height="202" rx="18" fill="#e9f2f9" stroke="#9bb7cf" stroke-width="2"/>
+<ellipse cx="1005" cy="315" rx="55" ry="17" fill="#b9d5ec" stroke="#3e79a9" stroke-width="2"/>
+<path d="M950 315 V408 C950 419 975 429 1005 429 C1035 429 1060 419 1060 408 V315" fill="#d7e8f6" stroke="#3e79a9" stroke-width="2"/>
+<path d="M950 361 C950 372 975 382 1005 382 C1035 382 1060 372 1060 361" fill="none" stroke="#3e79a9" stroke-width="2"/>
+<path d="M950 407 C950 418 975 428 1005 428 C1035 428 1060 418 1060 407" fill="none" stroke="#3e79a9" stroke-width="2"/>
+<text x="1005" y="490" fill="#0b1725" font-size="20" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="683" y="548" fill="#526174" font-size="17" text-anchor="middle">Many client connections do not need one dedicated database session each.</text>
+<text x="683" y="583" fill="#1767ae" font-size="14" font-weight="700" text-anchor="middle">Illustrative architecture · not a capacity benchmark</text>
+</g>
+</svg>
