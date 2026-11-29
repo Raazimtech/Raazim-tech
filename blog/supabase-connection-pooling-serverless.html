@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1725">
+<title>Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide | Raazim Tech</title>
+<meta name="description" content="Stop exhausting PostgreSQL connections in serverless apps. Learn Supabase pooler modes, safe Node.js pool settings, transaction limits and monitoring.">
+<meta name="author" content="Raazim Tech">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://raazimtech.github.io/Raazim-tech/blog/supabase-connection-pooling-serverless.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raazim Tech">
+<meta property="og:title" content="Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide">
+<meta property="og:description" content="Choose the right Supabase connection mode, keep per-instance pools small and diagnose PostgreSQL connection limits before production traffic exposes them.">
+<meta property="og:url" content="https://raazimtech.github.io/Raazim-tech/blog/supabase-connection-pooling-serverless.html">
+<meta property="og:image" content="https://raazimtech.github.io/Raazim-tech/blog/images/supabase-serverless-pooling.svg">
+<meta property="og:image:alt" content="Diagram showing multiple serverless function instances sharing a transaction pooler that reuses a smaller number of PostgreSQL backend connections">
+<meta property="article:published_time" content="2026-11-29T08:19:00+03:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide">
+<meta name="twitter:description" content="A practical setup for Supabase, PostgreSQL poolers and serverless Node.js applications.">
+<meta name="twitter:image" content="https://raazimtech.github.io/Raazim-tech/blog/images/supabase-serverless-pooling.svg">
+<meta name="twitter:image:alt" content="Multiple serverless functions sharing a transaction pooler and a smaller PostgreSQL connection pool">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1725;--paper:#f4f6f8;--blue:#4d97e6;--muted:#657284;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}h1,h2,h3{font-family:Manrope,"DM Sans",Arial,sans-serif;line-height:1.15;letter-spacing:-.035em}.nav{position:sticky;top:0;z-index:1000;padding:20px 0;border-bottom:1px solid var(--line);background:rgba(244,246,248,.97);backdrop-filter:blur(14px)}.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;white-space:nowrap}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;font-weight:700;color:#526174}.links a:hover{color:var(--ink)}.crumb{padding:24px 0;color:#7a8795;font-size:.82rem}.crumb a,.article-body a{color:#1767ae;text-decoration:underline;text-underline-offset:3px}.article-hero{padding:34px 0;border-bottom:1px solid var(--line)}.label{color:#1767ae;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.article-hero h1{max-width:930px;margin:14px 0 16px;font-size:clamp(2.45rem,6vw,4.7rem);letter-spacing:-.055em}.dek{max-width:860px;color:#526174;font-size:1.1rem}.meta{display:flex;gap:14px;flex-wrap:wrap;color:#7a8795;font-size:.82rem}.cover{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;margin:28px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}.layout{display:grid;grid-template-columns:minmax(0,760px) 245px;gap:60px;align-items:start;padding:42px 0 82px}.article-body{min-width:0}.article-body p{margin:0 0 19px;color:#465568}.article-body h2{margin:40px 0 12px;font-size:clamp(1.6rem,3vw,2.1rem)}.article-body h3{margin:25px 0 9px;font-size:1.2rem}.article-body ul,.article-body ol{padding-left:23px;margin:0 0 22px;color:#465568}.article-body li{margin:8px 0}.article-body code{padding:2px 5px;border-radius:4px;background:#e8eef5;font-size:.9em}.article-body pre{overflow:auto;margin:18px 0 24px;padding:18px;border-radius:9px;background:#0b1725;color:#e9f1fa;font-size:.86rem;line-height:1.6}.article-body pre code{padding:0;background:none;color:inherit}.article-body table{width:100%;border-collapse:collapse;margin:20px 0 26px;font-size:.9rem}.article-body th,.article-body td{padding:12px;border:1px solid var(--line);text-align:left;vertical-align:top}.article-body th{background:#eaf1f8;color:var(--ink)}.callout{margin:25px 0;padding:20px 22px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:#eaf3fc}.callout strong{display:block;margin-bottom:4px}.callout p{margin:0}.side{position:sticky;top:105px;height:max-content;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}.side strong{display:block;margin-bottom:10px}.side a{display:block;padding:7px 0;color:#526174;font-size:.84rem}.side a:hover{color:#1767ae}.sources{margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}.sources h2{margin-top:0}.sources li{overflow-wrap:anywhere}.related{padding:25px 0 60px;border-top:1px solid var(--line)}.related a{display:inline-block;margin:8px 16px 0 0;color:#1767ae;font-weight:700}footer{padding:28px 0;background:#07111d;color:#fff}footer p{margin:5px 0 0;color:#aab8c7;font-size:.84rem}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:25px}.side{position:static;order:-1}.links{gap:12px}}@media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav-row{align-items:flex-start;flex-direction:column;gap:10px}.links{font-size:.8rem}.article-hero{padding:30px 0}.layout{padding:30px 0 60px}.article-body table{display:block;overflow-x:auto;white-space:normal}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"BlogPosting","@id":"https://raazimtech.github.io/Raazim-tech/blog/supabase-connection-pooling-serverless.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://raazimtech.github.io/Raazim-tech/blog/supabase-connection-pooling-serverless.html"},"headline":"Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide","description":"Stop exhausting PostgreSQL connections in serverless apps. Learn Supabase pooler modes, safe Node.js pool settings, transaction limits and monitoring.","image":"https://raazimtech.github.io/Raazim-tech/blog/images/supabase-serverless-pooling.svg","datePublished":"2026-11-29T08:19:00+03:00","dateModified":"2026-11-29T08:19:00+03:00","author":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"publisher":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"articleSection":"Database & Backend","keywords":["Supabase connection pooling","PostgreSQL connection pool","serverless database connections","Supavisor","PgBouncer","Node.js pg Pool"],"inLanguage":"en"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raazimtech.github.io/Raazim-tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raazimtech.github.io/Raazim-tech/blog/"},{"@type":"ListItem","position":3,"name":"Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide","item":"https://raazimtech.github.io/Raazim-tech/blog/supabase-connection-pooling-serverless.html"}]}
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-row"><a class="brand" href="../index.html">Raazim Tech</a><div class="links"><a href="../index.html">Home</a><a href="./">Blog</a><a href="../news/">Tech News</a><a href="../services.html">Services</a></div></div></nav>
+<main class="wrap">
+<div class="crumb"><a href="../index.html">Home</a> / <a href="./">Blog</a> / Supabase Connection Pooling</div>
+<header class="article-hero">
+<span class="label">Database &amp; Backend</span>
+<h1>Supabase Connection Pooling for Serverless Apps: A Practical Setup Guide</h1>
+<p class="dek">A serverless endpoint can run one short query and still leave a database connection open. Multiply that by many warm instances and a small PostgreSQL project can hit its connection ceiling unexpectedly. Here is how to choose the right Supabase pooler, size the client pool and diagnose the actual limit.</p>
+<div class="meta"><span>Published November 29, 2026</span><span>14 min read</span><span>Raazim Tech</span></div>
+<img class="cover" src="images/supabase-serverless-pooling.svg" alt="Diagram showing multiple serverless function instances sharing a transaction pooler that reuses a smaller number of PostgreSQL backend connections" width="1200" height="675">
+</header>
+<div class="layout">
+<article class="article-body">
+<p>Your API does not need hundreds of simultaneous database queries to run out of connections. It can happen because every serverless instance creates its own local connection pool, and the pool's default size is larger than the workload needs. When instances scale horizontally, those small pools multiply.</p>
+<p>The fix is not simply to increase the database connection limit. You need to understand two separate layers: the pool inside your application process and the pooler in front of PostgreSQL. They solve related problems, but they do not share the same limits.</p>
+<h2 id="two-pools">The two pools people accidentally treat as one</h2>
+<p>An <strong>application-side pool</strong> lives inside your Node.js process. It reuses a few client connections so each request does not open a brand-new TCP connection. The <strong>server-side pooler</strong> sits between application clients and PostgreSQL. It can share a smaller number of actual database connections across many client connections.</p>
+<p>In a long-running server, one application pool can serve many requests for the lifetime of that process. In a serverless platform, separate warm instances may each load the same database module and create their own pool. Module-scope reuse helps within one warm instance; it does not create one global pool across every instance.</p>
+<div class="callout"><strong>A useful capacity estimate</strong><p>Potential application-to-pooler clients are roughly the number of warm instances multiplied by the local pool maximum. For example, 40 warm instances with a pool maximum of 10 could create up to 400 client connections. This is an illustrative upper bound, not a traffic benchmark or a promise that every slot will be opened.</p></div>
+<p>The pooler then has its own limits: how many clients it accepts and how many backend connections it may open to PostgreSQL. Those are different numbers. A pooler can reduce backend connection pressure, but it cannot make client limits, query capacity or database resources infinite.</p>
+<h2 id="choose-mode">Choose the connection mode before changing code</h2>
+<p>Supabase offers different connection paths for different workloads. Pick based on where the code runs and whether it needs a persistent PostgreSQL session.</p>
+<table><thead><tr><th>Workload</th><th>Recommended path</th><th>Why</th></tr></thead><tbody>
+<tr><td>Browser or mobile client</td><td>Supabase Data API and client libraries with Row Level Security</td><td>No raw PostgreSQL connection string or database password belongs in the client.</td></tr>
+<tr><td>Serverless functions or edge functions</td><td>Shared pooler, transaction mode</td><td>Designed for many short-lived connections; use the transaction-pooler URI from the dashboard.</td></tr>
+<tr><td>Long-running backend on IPv6</td><td>Direct connection with a small application pool</td><td>Persistent sessions without pooler overhead.</td></tr>
+<tr><td>Long-running backend on an IPv4-only network</td><td>Shared pooler, session mode</td><td>Keeps session behavior while providing an IPv4-reachable endpoint.</td></tr>
+<tr><td>Migrations, pg_dump, backup and replication tools</td><td>Direct connection</td><td>These workflows often need a single persistent session or native PostgreSQL behavior.</td></tr>
+<tr><td>High-load application on an eligible plan</td><td>Dedicated pooler, transaction mode</td><td>Runs alongside the database and can reduce pooler network latency; check its feature limits.</td></tr>
+</tbody></table>
+<p>The shared pooler is available across Supabase plans and is IPv4-only. The dedicated pooler is available on the Pro Plan and above, runs in transaction mode, and supports prepared statements on PgBouncer 1.21 and later. Direct connections are normally IPv6 unless the project has the IPv4 add-on. These details can change, so use the current <a href="https://supabase.com/docs/guides/database/connecting-to-postgres">Supabase connection guide</a> rather than copying a connection string from an old tutorial.</p>
+<p>To get the correct URI, open the project dashboard, choose <strong>Connect</strong>, select the connection method and copy the generated string. Do not guess the pooler hostname or edit the username by hand: shared-pooler usernames differ from direct-connection usernames.</p>
+<h2 id="serverless-config">Set up a small Node.js pool per warm instance</h2>
+<p>For a serverless function using Supabase's shared transaction pooler, start with one client connection in the application-side pool. Create the pool once at module scope, not inside the request handler. Supabase specifically recommends a pool size of one for this pattern; raise it only after measuring that concurrent work inside one instance is waiting for a connection.</p>
+<p>Example using <code>pg</code> (node-postgres):</p>
+<pre><code>import pg from "pg";
+
+const { Pool } = pg;
+
+const ssl = process.env.DATABASE_CA_CERT
+  ? {
+      ca: process.env.DATABASE_CA_CERT,
+      rejectUnauthorized: true
+    }
+  : { rejectUnauthorized: true };
+
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  max: 1,
+  idleTimeoutMillis: 10_000,
+  connectionTimeoutMillis: 5_000,
+  ssl
+});
+
+pool.on("error", (error) =&gt; {
+  console.error("Unexpected idle PostgreSQL client error", error);
+});</code></pre>
+<ul>
+<li><code>DATABASE_URL</code> should be the transaction-pooler URI copied from the Supabase dashboard and stored as a server-side environment variable.</li>
+<li><code>max: 1</code> caps this process's local pool. It is not a project-wide connection cap.</li>
+<li><code>connectionTimeoutMillis</code> gives a request a finite wait instead of letting it wait indefinitely for a new client.</li>
+<li><code>idleTimeoutMillis</code> allows unused local clients to be closed after a period of inactivity.</li>
+<li><code>ssl</code> keeps certificate verification enabled. If Node does not trust the database certificate chain by default, store the root CA PEM from the dashboard in <code>DATABASE_CA_CERT</code>. Do not disable certificate checks just to make a connection succeed.</li>
+</ul>
+<p>Keep the database password and full connection string on the server. If a browser app needs user data, use the Supabase client library and enforce access with <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Row Level Security policies</a>. A public client key is not a substitute for authorization, and a service-role key must never be shipped to a browser.</p>
+<h2 id="queries">Use parameterized queries without named prepared statements</h2>
+<p>The shared transaction pooler does not support prepared statements in transaction mode. With node-postgres, do not set the <code>name</code> property on a query configuration object. You can still use parameterized queries; parameterization and a named server-side prepared statement are not the same thing.</p>
+<pre><code>const result = await pool.query(
+  "SELECT id, title FROM tasks WHERE id = $1",
+  [taskId]
+);
+
+return result.rows[0] ?? null;</code></pre>
+<p>This keeps the value separate from the SQL text and avoids manually concatenating user input into a query. For other libraries, use the documented switch: Prisma uses <code>pgbouncer=true</code>, while Drizzle with Postgres.js uses <code>prepare: false</code>. Check the driver-specific guidance before assuming the setting is identical.</p>
+<h2 id="transactions">Keep each transaction on one checked-out client</h2>
+<p><code>pool.query()</code> is convenient for a single independent statement because the pool checks out and returns a client for you. A multi-statement transaction must use one checked-out client from <code>BEGIN</code> through <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+<pre><code>export async function createOrder(order) {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    const inserted = await client.query(
+      "INSERT INTO orders (customer_id, total) VALUES ($1, $2) RETURNING id",
+      [order.customerId, order.total]
+    );
+
+    await client.query(
+      "INSERT INTO order_events (order_id, event_type) VALUES ($1, $2)",
+      [inserted.rows[0].id, "created"]
+    );
+
+    await client.query("COMMIT");
+    return inserted.rows[0];
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() =&gt; {});
+    throw error;
+  } finally {
+    client.release();
+  }
+}</code></pre>
+<p>The <code>finally</code> block matters. If a checked-out client is not released, the local pool can become exhausted even when PostgreSQL itself has free connections. Avoid calling <code>pool.end()</code> after every serverless request; that destroys the reusable pool and makes the next invocation reconnect.</p>
+<h2 id="transaction-limits">Know what transaction pooling changes</h2>
+<p>Transaction mode assigns a backend connection for a transaction, then returns it to the shared pool when the transaction ends. The next transaction from the same application client may use a different PostgreSQL backend session. Code that assumes the same session survives between transactions can therefore break.</p>
+<p>Do not rely on session-level state across separate transactions. Common trouble spots include:</p>
+<ul>
+<li>Session-level <code>SET</code> or <code>RESET</code> values. Use <code>SET LOCAL</code> inside the transaction that needs the setting.</li>
+<li><code>LISTEN</code> subscriptions, which need a persistent session.</li>
+<li>Session-level advisory locks.</li>
+<li>Temporary tables or cursors that must survive beyond the transaction that created them.</li>
+<li>Named prepared statements on the shared transaction pooler.</li>
+</ul>
+<p>If your application genuinely needs a persistent session, use direct connection or session mode for that part of the workload. Do not force every connection through transaction mode just because the application also has serverless endpoints.</p>
+<div class="callout"><strong>One driver-specific trap</strong><p>Supabase's current Postgres.js quickstart warns that Postgres.js pipelines queries by default, while the shared transaction pooler does not support query pipelining. The guide documents a risk of hanging queries or mismatched results and says there is no working option to disable pipelining directly. Do not assume that <code>max: 1</code> and <code>prepare: false</code> remove that incompatibility. Review the current driver guide before choosing Postgres.js for this connection mode.</p></div>
+<h2 id="monitor">Find out which connection limit you are hitting</h2>
+<p>Before raising a pool size, inspect actual connections. Supabase's dashboard exposes database and pooler connection charts, but those reports are not real-time. For a current database-side snapshot, query <code>pg_stat_activity</code>:</p>
+<pre><code>SELECT
+  usename,
+  application_name,
+  state,
+  count(*) AS connections
+FROM pg_stat_activity
+GROUP BY usename, application_name, state
+ORDER BY connections DESC;</code></pre>
+<p>Use <code>application_name</code> to separate your web API, workers, migrations and other clients. If you see many idle sessions from one application, check whether each request is creating a new pool or whether checked-out clients are not being released. If the pooler itself is rejecting clients, inspect the pooler's client-connection limit and the compute size. If PostgreSQL is at its backend connection limit, inspect direct connections, pooler backend pools and Supabase services that also use database connections.</p>
+<p>Supabase's pool-size setting applies per database role, not as one universal total for every role in the project. Multiple roles can therefore create separate pools. Leave headroom for Auth, Storage, PostgREST and other platform services instead of allocating every available connection to your application.</p>
+<h2 id="avoid-shortcuts">Three fixes that usually make the problem worse</h2>
+<h3>Creating a pool inside every request</h3>
+<p>This throws away reuse. Put the pool in a module that the serverless runtime can reuse between warm invocations. The runtime may still create many instances, so combine this with a small local pool and a server-side pooler.</p>
+<h3>Increasing every pool to 20 or 50</h3>
+<p>A larger local pool multiplies across instances. Start small, measure pool wait time and query latency, and increase only when you can show that the local pool is the bottleneck. The PostgreSQL <code>max_connections</code> setting is not a free performance switch: PostgreSQL allocates resources based partly on that value, and it is configured at server start.</p>
+<h3>Retrying every failed query immediately</h3>
+<p>Retries can amplify a saturated database. First distinguish a connection timeout, a pooler client-limit error, a backend connection-limit error and a query that is simply slow. Apply bounded retries with backoff only to operations that are safe to retry, and avoid blindly repeating a transaction after the client has lost the connection because the commit outcome may be unknown.</p>
+<h2 id="checklist">A production checklist</h2>
+<ul>
+<li>Does each runtime use the connection mode designed for its workload?</li>
+<li>Is the connection string copied from the dashboard and stored only in server-side secrets?</li>
+<li>Is the local pool created at module scope and sized conservatively?</li>
+<li>Are connection and query waits bounded with sensible timeouts?</li>
+<li>Are checked-out clients always released in a <code>finally</code> block?</li>
+<li>Are named prepared statements and session-dependent features compatible with the selected pooler mode?</li>
+<li>Can you distinguish pooler client limits from PostgreSQL backend connection limits?</li>
+<li>Do your monitoring queries identify the application, role and connection state?</li>
+<li>Have you tested cold starts, warm reuse, concurrent requests and a database restart?</li>
+</ul>
+<h2 id="conclusion">Pool for the way your code actually runs</h2>
+<p>Connection exhaustion is often a mismatch between a persistent database session and a runtime that creates many short-lived instances. For Supabase serverless functions, start with the shared transaction pooler and one local client per warm instance. Keep the pool at module scope, disable named prepared statements for that mode, avoid session-dependent features, and watch both pooler and database-side limits.</p>
+<p>For long-running backends, migrations and tools that need session behavior, choose direct or session connections instead. The right connection mode is more important than an arbitrarily large pool.</p>
+<p>For related backend work, read our guides to <a href="postgresql-zero-downtime-database-migrations.html">safer PostgreSQL schema migrations</a>, <a href="postgresql-indexes-explained.html">PostgreSQL indexes and query performance</a>, and <a href="reliable-webhook-handling-retries-duplicates.html">reliable webhook processing</a>. If you are planning a database-backed product, explore our <a href="../services.html">software development services</a> and <a href="../saas.html">SaaS solutions</a>.</p>
+<section class="sources">
+<h2>Sources and further reading</h2>
+<ol>
+<li><a href="https://supabase.com/docs/guides/database/connecting-to-postgres">Supabase: Connect to your database</a> — connection modes, transaction pooler configuration, serverless client settings, SSL and driver limitations.</li>
+<li><a href="https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits">Supabase: Connection pooling and limits</a> — application-side versus server-side pools, client and backend limits, and monitoring.</li>
+<li><a href="https://supabase.com/docs/guides/database/connection-management">Supabase: Connection management</a> — pool-size configuration and inspecting live sessions with <code>pg_stat_activity</code>.</li>
+<li><a href="https://supabase.com/docs/guides/database/postgres-js">Supabase: Postgres.js quickstart</a> — documented transaction-pooler query-pipelining caveat.</li>
+<li><a href="https://supabase.com/kb/troubleshooting/disabling-prepared-statements-qL8lEL">Supabase: Disabling prepared statements</a> — driver-specific configuration for transaction mode.</li>
+<li><a href="https://www.postgresql.org/docs/current/runtime-config-connection.html">PostgreSQL: Connections and Authentication</a> — the meaning and resource implications of <code>max_connections</code>.</li>
+<li><a href="https://node-postgres.com/apis/pool">node-postgres: Pool API</a> and <a href="https://node-postgres.com/features/ssl">SSL configuration</a> — pool defaults, timeouts, pool events and certificate validation.</li>
+<li><a href="https://www.pgbouncer.org/features">PgBouncer: Feature compatibility by pooling mode</a> — the PostgreSQL session features affected by transaction pooling.</li>
+</ol>
+</section>
+</article>
+<aside class="side" aria-label="Table of contents">
+<strong>In this guide</strong>
+<a href="#two-pools">The two pools</a>
+<a href="#choose-mode">Choose a connection mode</a>
+<a href="#serverless-config">Node.js serverless setup</a>
+<a href="#queries">Parameterized queries</a>
+<a href="#transactions">Transactions</a>
+<a href="#transaction-limits">Transaction-mode limits</a>
+<a href="#monitor">Monitoring connections</a>
+<a href="#avoid-shortcuts">Common mistakes</a>
+<a href="#checklist">Production checklist</a>
+</aside>
+</div>
+<section class="related">
+<h2>Continue learning</h2>
+<a href="postgresql-zero-downtime-database-migrations.html">PostgreSQL migrations</a>
+<a href="postgresql-indexes-explained.html">PostgreSQL indexes</a>
+<a href="supabase-vs-firebase-2026.html">Supabase vs Firebase</a>
+</section>
+</main>
+<footer><div class="wrap"><strong>Raazim Tech</strong><p>Websites, software and digital solutions.</p><a href="../index.html">Main website</a> · <a href="./">Blog</a> · <a href="../news/">Tech News</a> · <a href="../contact.html">Contact</a></div></footer>
+</body>
+</html>
