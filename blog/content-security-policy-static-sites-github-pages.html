@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1725">
+<title>Content Security Policy for Static Websites: GitHub Pages Limits Explained | Raazim Tech</title>
+<meta name="description" content="Learn how to deploy Content Security Policy on static websites, choose hashes over nonces, understand GitHub Pages limitations and avoid CSP mistakes.">
+<meta name="author" content="Raazim Tech">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://raazimtech.github.io/Raazim-tech/blog/content-security-policy-static-sites-github-pages.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raazim Tech">
+<meta property="og:title" content="Content Security Policy for Static Websites: GitHub Pages Limits Explained">
+<meta property="og:description" content="A practical CSP guide for static sites: strict policies, hash-based scripts, meta-tag limitations and hosting options.">
+<meta property="og:url" content="https://raazimtech.github.io/Raazim-tech/blog/content-security-policy-static-sites-github-pages.html">
+<meta property="article:published_time" content="2026-11-30T08:00:00+03:00">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Content Security Policy for Static Websites: GitHub Pages Limits Explained">
+<meta name="twitter:description" content="Deploy a useful CSP on static hosting without assuming a meta tag can do everything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1725;--paper:#f4f6f8;--blue:#4d97e6;--muted:#657284;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}h1,h2,h3{font-family:Manrope,"DM Sans",Arial,sans-serif;line-height:1.15;letter-spacing:-.035em}.nav{position:sticky;top:0;z-index:1000;padding:20px 0;border-bottom:1px solid var(--line);background:rgba(244,246,248,.97);backdrop-filter:blur(14px)}.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;font-weight:700;color:#526174}.links a:hover{color:var(--ink)}.crumb{padding:24px 0;color:#7a8795;font-size:.82rem}.crumb a,.article-body a{color:#1767ae;text-decoration:underline;text-underline-offset:3px}.article-hero{padding:34px 0;border-bottom:1px solid var(--line)}.label{color:#1767ae;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.article-hero h1{max-width:930px;margin:14px 0 16px;font-size:clamp(2.45rem,6vw,4.7rem);letter-spacing:-.055em}.dek{max-width:860px;color:#526174;font-size:1.1rem}.meta{display:flex;gap:14px;flex-wrap:wrap;color:#7a8795;font-size:.82rem}.layout{display:grid;grid-template-columns:minmax(0,760px) 245px;gap:60px;align-items:start;padding:42px 0 82px}.article-body{min-width:0}.article-body p{margin:0 0 19px;color:#465568}.article-body h2{margin:40px 0 12px;font-size:clamp(1.6rem,3vw,2.1rem)}.article-body h3{margin:25px 0 9px;font-size:1.2rem}.article-body ul,.article-body ol{padding-left:23px;margin:0 0 22px;color:#465568}.article-body li{margin:8px 0}.article-body code{padding:2px 5px;border-radius:4px;background:#e8eef5;font-size:.9em}.article-body pre{overflow:auto;margin:18px 0 24px;padding:18px;border-radius:9px;background:#0b1725;color:#e9f1fa;font-size:.86rem;line-height:1.6}.article-body pre code{padding:0;background:none;color:inherit}.callout{margin:25px 0;padding:20px 22px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:#eaf3fc}.callout strong{display:block;margin-bottom:4px}.callout p{margin:0}.side{position:sticky;top:105px;height:max-content;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}.side strong{display:block;margin-bottom:10px}.side a{display:block;padding:7px 0;color:#526174;font-size:.84rem}.side a:hover{color:#1767ae}.sources{margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}.sources h2{margin-top:0}.sources li{overflow-wrap:anywhere}.related{padding:25px 0 60px;border-top:1px solid var(--line)}.related a{display:inline-block;margin:8px 16px 0 0;color:#1767ae;font-weight:700}footer{padding:28px 0;background:#07111d;color:#fff}footer p{margin:5px 0 0;color:#aab8c7;font-size:.84rem}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:25px}.side{position:static;order:-1}.links{gap:12px}}@media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav-row{align-items:flex-start;flex-direction:column;gap:10px}.links{font-size:.8rem}.article-hero{padding:30px 0}.layout{padding:30px 0 60px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://raazimtech.github.io/Raazim-tech/blog/content-security-policy-static-sites-github-pages.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://raazimtech.github.io/Raazim-tech/blog/content-security-policy-static-sites-github-pages.html"},"headline":"Content Security Policy for Static Websites: GitHub Pages Limits Explained","description":"Learn how to deploy Content Security Policy on static websites, choose hashes over nonces, understand GitHub Pages limitations and avoid CSP mistakes.","datePublished":"2026-11-30T08:00:00+03:00","dateModified":"2026-11-30T08:00:00+03:00","author":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"publisher":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"articleSection":"Cybersecurity","keywords":["Content Security Policy","CSP static website","GitHub Pages security","CSP meta tag","hash-based CSP"],"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raazimtech.github.io/Raazim-tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raazimtech.github.io/Raazim-tech/blog/"},{"@type":"ListItem","position":3,"name":"Content Security Policy for Static Websites","item":"https://raazimtech.github.io/Raazim-tech/blog/content-security-policy-static-sites-github-pages.html"}]}]}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-row"><a class="brand" href="../index.html">Raazim Tech</a><div class="links"><a href="../index.html">Home</a><a href="./">Blog</a><a href="../news/">Tech News</a><a href="../services.html">Services</a></div></div></nav>
+<main class="wrap">
+<div class="crumb"><a href="../index.html">Home</a> / <a href="./">Blog</a> / Content Security Policy</div>
+<header class="article-hero"><span class="label">Cybersecurity</span><h1>Content Security Policy for Static Websites: GitHub Pages Limits Explained</h1><p class="dek">A Content Security Policy can make injected scripts much harder to execute. But if your site is hosted on GitHub Pages, you cannot configure it exactly like an app running behind your own web server. Here is what works, what does not, and how to choose a safer deployment path.</p><div class="meta"><span>Published November 30, 2026</span><span>11 min read</span><span>Raazim Tech</span></div></header>
+<div class="layout">
+<article class="article-body">
+<p>A developer adds a Content Security Policy (CSP) meta tag, runs a header checker, sees that no CSP response header exists, and assumes the policy failed. Another developer copies a strict policy from a server-rendered application, pastes it into a static site, and breaks every inline script. Both mistakes come from treating CSP as a single line of configuration rather than a browser security control with delivery rules.</p>
+<p>CSP tells the browser which sources may provide scripts, styles, images, fonts, connections and other resources. A carefully designed policy can reduce the impact of cross-site scripting (XSS), but it is not a substitute for safe output encoding, secure dependencies or access control.</p>
+<h2 id="delivery">First understand how the policy reaches the browser</h2>
+<p>The strongest and most flexible way to deliver CSP is an HTTP response header:</p>
+<pre><code>Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'</code></pre>
+<p>The browser receives this header with the document response and enforces the policy while processing the page. A server or hosting platform can also send a separate <code>Content-Security-Policy-Report-Only</code> header during testing. That reports violations without blocking the resources, allowing you to discover what the site actually needs before enforcement.</p>
+<p>Static hosting sometimes gives you no control over response headers. GitHub Pages, for example, does not provide a repository setting for custom HTTP response headers on its hosted sites. A file named <code>_headers</code> is not a universal standard: it works only on hosts that explicitly implement that convention.</p>
+<h2 id="github-pages">What GitHub Pages can and cannot do</h2>
+<p>On a GitHub Pages site, a CSP can be delivered through an HTML meta element:</p>
+<pre><code>&lt;meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'"&gt;</code></pre>
+<p>Place it early in the document's <code>&lt;head&gt;</code>, before scripts, styles or other resource elements that it should govern. A policy in a meta element is applied only after the browser has parsed that element. Resources processed before it are outside the policy's protection.</p>
+<div class="callout"><strong>The important limitation</strong><p>A meta-delivered CSP is not equivalent to a response header. It cannot deliver report-only mode, and directives such as <code>frame-ancestors</code> are ignored in a meta policy. It also cannot set HSTS, X-Frame-Options, Referrer-Policy or other HTTP response headers.</p></div>
+<p>That means a meta CSP can still be useful for controlling resource loading, but it cannot provide every protection that a header-based deployment can. If preventing other sites from framing your pages is a requirement, use a host or edge layer that can send the <code>frame-ancestors</code> directive as a response header.</p>
+<h2 id="strict-policy">Prefer a strict policy over a giant domain allowlist</h2>
+<p>A long list of trusted domains can look reassuring, but a script host that is trusted too broadly may also host user-controlled or otherwise unsafe content. MDN and OWASP recommend nonce- or hash-based strict CSPs as a stronger starting point for script execution than a sprawling host allowlist.</p>
+<p>For a dynamically generated application, the server can create a fresh, unpredictable nonce for each response and attach it both to the CSP header and to the specific script elements it intends to trust. A nonce must not be reused across responses or be predictable.</p>
+<p>For a static HTML site, a per-response nonce is usually the wrong fit: the static file cannot invent a fresh nonce and coordinate it with a response header on every request. A hash-based policy is more suitable when scripts are stable. The hash is calculated from the exact inline script bytes, including whitespace, and changes whenever the script content changes.</p>
+<h2 id="hashes">How hash-based CSP works</h2>
+<p>Suppose your page contains a small, fixed inline script:</p>
+<pre><code>&lt;script&gt;
+  document.documentElement.classList.add("js-ready");
+&lt;/script&gt;</code></pre>
+<p>Calculate a SHA-256 digest of the exact script contents, encode the digest as Base64, and add the result to the <code>script-src</code> directive. The browser runs that inline script only when its content matches an allowed hash. If you reformat the code or add a character, the digest changes and must be recalculated.</p>
+<p>For an external script, hash-based CSP also requires the matching integrity metadata on the script element. This is separate from simply allowing the script's domain. Keep a build step or validation script responsible for recalculating hashes so a future edit does not silently break the page.</p>
+<p>Do not solve compatibility problems by casually adding <code>'unsafe-inline'</code> or <code>'unsafe-eval'</code>. Those keywords weaken important parts of the policy. Instead, move inline event handlers such as <code>onclick</code> into JavaScript event listeners, remove string-based evaluation, and inventory every script the page actually needs.</p>
+<h2 id="build-policy">Build a policy from the resources your site uses</h2>
+<p>There is no universal CSP string that is safe for every website. Start with the resources used by your own pages. For example, a simple static page with local scripts and styles might begin with a restrictive policy like this, then add only the external origins it genuinely needs:</p>
+<pre><code>default-src 'self';
+script-src 'self';
+style-src 'self';
+img-src 'self' data:;
+font-src 'self';
+connect-src 'self';
+object-src 'none';
+base-uri 'self';
+form-action 'self'</code></pre>
+<p>This is an illustrative starting point, not a drop-in policy for every site. If your pages load Google Fonts, analytics, embedded videos, a payment provider, or images from a content delivery network, those resources need deliberate treatment in the relevant directives. Avoid adding broad wildcards just to make a console error disappear.</p>
+<p>Also inspect inline scripts and styles. A strict policy that allows only <code>'self'</code> will block inline code. You can externalize the code into local files or calculate hashes for stable inline blocks. Remember that inline event-handler attributes are not equivalent to ordinary script elements and should be removed rather than broadly permitted.</p>
+<h2 id="test">Test before enforcing</h2>
+<p>When you control response headers, deploy a <code>Content-Security-Policy-Report-Only</code> header first, review violations, and refine the policy before switching to enforcement. A meta element cannot provide this report-only mode, so a static site hosted only on GitHub Pages has a narrower testing path.</p>
+<p>For a meta-based policy, test on a staging copy or a separate branch deployment, open every important page, and inspect the browser developer console. Check navigation, forms, search, menus, analytics, font loading, images, embedded content and any API calls. A policy that blocks a required script may make a page appear broken even though the HTML still loads.</p>
+<ul>
+<li>Test the homepage and every page with different scripts or third-party resources.</li>
+<li>Check desktop and mobile navigation, forms, search and interactive components.</li>
+<li>Confirm that the policy appears before governed resource elements in the HTML head.</li>
+<li>Recalculate script hashes whenever inline code changes.</li>
+<li>Re-test after adding a new font, analytics tool, embed or external API.</li>
+<li>Keep a record of why each non-self origin is allowed.</li>
+</ul>
+<h2 id="hosting">When should you change hosting?</h2>
+<p>If you need full control over security headers, use a platform that supports them or put a controlled edge proxy in front of the static site. Cloudflare Pages supports a plain-text <code>_headers</code> file for static responses. Other platforms provide their own configuration formats. The syntax and scope are host-specific, so follow the documentation for the platform you actually deploy to.</p>
+<p>Moving hosts is not automatically necessary for every portfolio or brochure site. A meta CSP can still provide a useful layer of resource restrictions. But if your security requirements include header-only directives, report-only rollout, HSTS or consistent headers across every response, do not pretend a meta tag provides those capabilities.</p>
+<h2 id="checklist">A practical CSP checklist</h2>
+<ul>
+<li>Know whether your host lets you set HTTP response headers.</li>
+<li>Use a response header when you need full CSP functionality.</li>
+<li>For static HTML without header control, place a meta CSP early in the head and understand its limitations.</li>
+<li>Prefer hashes for stable inline scripts on static pages; use fresh nonces when a server generates each response.</li>
+<li>Avoid <code>'unsafe-inline'</code>, <code>'unsafe-eval'</code> and broad wildcard sources unless a documented compatibility requirement justifies them.</li>
+<li>Keep inline scripts small, remove inline event handlers and use parameter-safe DOM APIs.</li>
+<li>Test every page and third-party integration before enforcing a stricter policy.</li>
+<li>Remember that CSP reduces risk; it does not repair an underlying XSS flaw or replace secure coding.</li>
+</ul>
+<h2 id="conclusion">The right CSP is the one your hosting can actually enforce</h2>
+<p>Content Security Policy is valuable, but delivery method matters. A response header gives you the complete feature set and supports report-only rollout. A meta policy can restrict many resource loads on static hosting, but it has important gaps, including the inability to enforce <code>frame-ancestors</code> or run report-only mode.</p>
+<p>For a static site, inventory the scripts and external resources first, use hashes for stable inline code, test carefully, and move to header-capable hosting when your requirements exceed what a meta element can do. A short policy you understand and maintain is better than a long copied policy that breaks the site or creates a false sense of security.</p>
+<p>For more practical security guidance, read our <a href="website-security-checklist-2026.html">website security checklist</a>, <a href="api-security-checklist-small-businesses-2026.html">API security checklist</a> and guide to <a href="secure-ai-agents.html">securing AI agents</a>. Raazim Tech also helps businesses plan and build <a href="../services.html">secure websites and digital systems</a>.</p>
+<section class="sources"><h2>Sources and further reading</h2><ol>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP">MDN: Content Security Policy guide</a> — nonce and hash strategies, strict CSP, meta delivery and directive behavior.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP">MDN: CSP implementation guide</a> — practical strict-policy rollout and report-only testing.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">OWASP: Content Security Policy Cheat Sheet</a> — strict CSP guidance and common deployment pitfalls.</li>
+<li><a href="https://www.w3.org/TR/CSP3/">W3C: Content Security Policy Level 3</a> — normative specification and meta policy restrictions.</li>
+<li><a href="https://docs.github.com/en/pages">GitHub Docs: GitHub Pages</a> — supported hosting and deployment configuration.</li>
+<li><a href="https://developers.cloudflare.com/pages/configuration/headers/">Cloudflare Pages: Custom headers</a> — host-specific <code>_headers</code> configuration for static responses.</li>
+</ol></section>
+</article>
+<aside class="side" aria-label="Table of contents"><strong>In this guide</strong><a href="#delivery">How CSP is delivered</a><a href="#github-pages">GitHub Pages limits</a><a href="#strict-policy">Strict policies</a><a href="#hashes">Hash-based CSP</a><a href="#build-policy">Build a policy</a><a href="#test">Testing</a><a href="#hosting">Hosting options</a><a href="#checklist">Checklist</a></aside>
+</div>
+<section class="related"><h2>Continue learning</h2><a href="website-security-checklist-2026.html">Website security checklist</a><a href="api-security-checklist-small-businesses-2026.html">API security checklist</a><a href="secure-ai-agents.html">Securing AI agents</a></section>
+</main>
+<footer><div class="wrap"><strong>Raazim Tech</strong><p>Websites, software and digital solutions.</p><a href="../index.html">Main website</a> · <a href="./">Blog</a> · <a href="../news/">Tech News</a> · <a href="../contact.html">Contact</a></div></footer>
+</body>
+</html>
