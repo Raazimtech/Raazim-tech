@@ -26,7 +26,7 @@
   <url><loc>https://raazimtech.github.io/Raazim-tech/pricing.html</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/contact.html</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/blog/reliable-webhook-handling-retries-duplicates.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://raazimtech.github.io/Raazim-tech/blog/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://raazimtech.github.io/Raazim-tech/blog/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/blog/what-is-agentic-ai-2026.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://raazimtech.github.io/Raazim-tech/blog/images/agentic-ai.svg</image:loc><image:title>Agentic AI: how AI agents work and business automation</image:title><image:caption>Agentic AI: how AI agents work and business automation by Raazim Tech</image:caption></image:image></url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/blog/ai-coding-agents-2026.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://raazimtech.github.io/Raazim-tech/blog/images/ai-coding-agents.svg</image:loc><image:title>AI coding agents and reliable software development</image:title><image:caption>AI coding agents and reliable software development by Raazim Tech</image:caption></image:image></url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/blog/secure-ai-agents.html</loc><lastmod>2026-11-23</lastmod><image:image><image:loc>https://raazimtech.github.io/Raazim-tech/blog/images/secure-ai-agents.svg</image:loc><image:title>AI agent security: prompt injection and permissions</image:title><image:caption>AI agent security: prompt injection and permissions by Raazim Tech</image:caption></image:image></url>
@@ -82,4 +82,6 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://raazimtech.github.io/Raazim-tech/news/images/college-board-ai-cyberattack.svg</image:loc><image:title>College Board account systems cyberattack illustration</image:title><image:caption>Original illustration of an AI-assisted attack path targeting a student account portal</image:caption></image:image>
   </url>
+
+  <url><loc>https://raazimtech.github.io/Raazim-tech/blog/hargeisa-digital-business-paradox-2026.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority><image:image><image:loc>https://raazimtech.github.io/Raazim-tech/blog/images/hargeisa-digital-business-stack.svg</image:loc><image:title>Hargeisa digital business stack research illustration</image:title><image:caption>Six layers of business digital maturity analysed by Raazim Tech Research</image:caption></image:image></url>
 </urlset>
