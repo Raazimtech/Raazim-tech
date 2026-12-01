@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1725">
+<title>Passkeys for Web Apps: A Practical WebAuthn Implementation Guide | Raazim Tech</title>
+<meta name="description" content="Learn how passkeys work in web apps, what the browser WebAuthn API does, what your backend must verify, and how to design safe account recovery.">
+<meta name="author" content="Raazim Tech">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://raazimtech.github.io/Raazim-tech/blog/passkeys-web-authentication-implementation-guide.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Raazim Tech">
+<meta property="og:title" content="Passkeys for Web Apps: A Practical WebAuthn Implementation Guide">
+<meta property="og:description" content="A developer-focused guide to WebAuthn registration, authentication, server-side verification, credential storage and account recovery.">
+<meta property="og:url" content="https://raazimtech.github.io/Raazim-tech/blog/passkeys-web-authentication-implementation-guide.html">
+<meta property="og:image" content="https://raazimtech.github.io/Raazim-tech/blog/images/passkeys-webauthn-architecture.svg">
+<meta property="og:image:alt" content="Passkey authentication architecture showing a browser WebAuthn request, device authenticator holding a private key, and a server verifying a signed assertion with a stored public key">
+<meta property="article:published_time" content="2026-12-01T08:53:00+03:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Passkeys for Web Apps: A Practical WebAuthn Implementation Guide">
+<meta name="twitter:description" content="How to implement passkeys safely with WebAuthn, backend verification and account recovery.">
+<meta name="twitter:image" content="https://raazimtech.github.io/Raazim-tech/blog/images/passkeys-webauthn-architecture.svg">
+<meta name="twitter:image:alt" content="Passkey authentication architecture connecting a browser, device authenticator and backend verifier">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1725;--paper:#f4f6f8;--blue:#4d97e6;--muted:#657284;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}h1,h2,h3{font-family:Manrope,"DM Sans",Arial,sans-serif;line-height:1.15;letter-spacing:-.035em}.nav{position:sticky;top:0;z-index:1000;padding:20px 0;border-bottom:1px solid var(--line);background:rgba(244,246,248,.97);backdrop-filter:blur(14px)}.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;white-space:nowrap}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;font-weight:700;color:#526174}.links a:hover{color:var(--ink)}.crumb{padding:24px 0;color:#7a8795;font-size:.82rem}.crumb a,.article-body a{color:#1767ae;text-decoration:underline;text-underline-offset:3px}.article-hero{padding:34px 0;border-bottom:1px solid var(--line)}.label{color:#1767ae;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.article-hero h1{max-width:930px;margin:14px 0 16px;font-size:clamp(2.45rem,6vw,4.7rem);letter-spacing:-.055em}.dek{max-width:860px;color:#526174;font-size:1.1rem}.meta{display:flex;gap:14px;flex-wrap:wrap;color:#7a8795;font-size:.82rem}.cover{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;margin:28px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}.layout{display:grid;grid-template-columns:minmax(0,760px) 245px;gap:60px;align-items:start;padding:42px 0 82px}.article-body{min-width:0}.article-body p{margin:0 0 19px;color:#465568}.article-body h2{margin:40px 0 12px;font-size:clamp(1.6rem,3vw,2.1rem)}.article-body h3{margin:25px 0 9px;font-size:1.2rem}.article-body ul,.article-body ol{padding-left:23px;margin:0 0 22px;color:#465568}.article-body li{margin:8px 0}.article-body code{padding:2px 5px;border-radius:4px;background:#e8eef5;font-size:.9em}.article-body pre{overflow:auto;margin:18px 0 24px;padding:18px;border-radius:9px;background:#0b1725;color:#e9f1fa;font-size:.86rem;line-height:1.6}.article-body pre code{padding:0;background:none;color:inherit}.callout{margin:25px 0;padding:20px 22px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:#eaf3fc}.callout strong{display:block;margin-bottom:4px}.callout p{margin:0}.side{position:sticky;top:105px;height:max-content;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}.side strong{display:block;margin-bottom:10px}.side a{display:block;padding:7px 0;color:#526174;font-size:.84rem}.side a:hover{color:#1767ae}.sources{margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}.sources h2{margin-top:0}.sources li{overflow-wrap:anywhere}.related{padding:25px 0 60px;border-top:1px solid var(--line)}.related a{display:inline-block;margin:8px 16px 0 0;color:#1767ae;font-weight:700}footer{padding:28px 0;background:#07111d;color:#fff}footer p{margin:5px 0 0;color:#aab8c7;font-size:.84rem}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:25px}.side{position:static;order:-1}.links{gap:12px}}@media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav-row{align-items:flex-start;flex-direction:column;gap:10px}.links{font-size:.8rem}.article-hero{padding:30px 0}.layout{padding:30px 0 60px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"BlogPosting","@id":"https://raazimtech.github.io/Raazim-tech/blog/passkeys-web-authentication-implementation-guide.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://raazimtech.github.io/Raazim-tech/blog/passkeys-web-authentication-implementation-guide.html"},"headline":"Passkeys for Web Apps: A Practical WebAuthn Implementation Guide","description":"Learn how passkeys work in web apps, what the browser WebAuthn API does, what your backend must verify, and how to design safe account recovery.","image":{"@type":"ImageObject","url":"https://raazimtech.github.io/Raazim-tech/blog/images/passkeys-webauthn-architecture.svg","width":1200,"height":675},"datePublished":"2026-12-01T08:53:00+03:00","dateModified":"2026-12-01T08:53:00+03:00","author":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"publisher":{"@type":"Organization","name":"Raazim Tech","url":"https://raazimtech.github.io/Raazim-tech/"},"articleSection":"Web Development & Cybersecurity","keywords":["passkeys","WebAuthn","web authentication","passkey implementation","account recovery","FIDO2"],"inLanguage":"en"},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raazimtech.github.io/Raazim-tech/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raazimtech.github.io/Raazim-tech/blog/"},{"@type":"ListItem","position":3,"name":"Passkeys for Web Apps","item":"https://raazimtech.github.io/Raazim-tech/blog/passkeys-web-authentication-implementation-guide.html"}]}
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-row"><a class="brand" href="../index.html">Raazim Tech</a><div class="links"><a href="../index.html">Home</a><a href="./">Blog</a><a href="../news/">Tech News</a><a href="../services.html">Services</a></div></div></nav>
+<main class="wrap">
+<div class="crumb"><a href="../index.html">Home</a> / <a href="./">Blog</a> / Passkeys for Web Apps</div>
+<header class="article-hero"><span class="label">Web Development &amp; Cybersecurity</span><h1>Passkeys for Web Apps: A Practical WebAuthn Implementation Guide</h1><p class="dek">Passkeys can replace passwords with public-key authentication, but adding a browser prompt is only a small part of the job. This guide explains the WebAuthn flow, the backend checks that actually make it secure, and the recovery decisions developers must make before launch.</p><div class="meta"><span>Published December 1, 2026 · 08:53 EAT</span><span>10 min read</span><span>Raazim Tech</span></div><img class="cover" src="images/passkeys-webauthn-architecture.svg" alt="Passkey authentication architecture showing a browser WebAuthn request, device authenticator holding a private key, and a server verifying a signed assertion with a stored public key" width="1200" height="675" fetchpriority="high"></header>
+<div class="layout">
+<article class="article-body">
+<p>A password login asks a person to remember and submit a shared secret. A passkey uses a cryptographic key pair instead: the authenticator protects the private key, while the website stores the matching public key. During sign-in, the authenticator signs a fresh challenge and the server verifies the signature.</p>
+<p>On the web, passkeys are implemented through the <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys">Web Authentication API (WebAuthn)</a>. The browser talks to an authenticator such as a phone, laptop security component or hardware security key. The website's backend remains responsible for issuing challenges, verifying responses and associating credentials with the correct account.</p>
+
+<h2 id="what">What a passkey does - and does not do</h2>
+<p>A passkey is a discoverable WebAuthn credential. It is scoped to a relying party identifier (RP ID), normally the website's domain, which helps prevent a credential created for one site from being used to authenticate to an impostor domain. The private key is not sent to the website; the server keeps the public key and credential metadata.</p>
+<p>This changes the credential-theft problem. A database leak should not reveal users' passkey private keys, and users do not reuse a passkey across unrelated sites. But passkeys do not make an application automatically secure: a compromised account-recovery flow, weak session handling or an authorization bug can still expose accounts and data.</p>
+<div class="callout"><strong>Important distinction</strong><p>WebAuthn is the browser API and protocol surface. Passkeys are discoverable WebAuthn credentials designed for passwordless sign-in. A biometric prompt is not itself the passkey; it is one possible local user-verification method used by the authenticator.</p></div>
+
+<h2 id="flow">The two ceremonies your application needs</h2>
+<h3>1. Registration: create and store a credential</h3>
+<ol>
+<li>The user signs in to an existing account and chooses to add a passkey. Do not let an unauthenticated visitor attach a new credential to an arbitrary account.</li>
+<li>The backend generates a cryptographically random, short-lived challenge and creates registration options containing the RP ID, user identity, supported algorithms and authenticator preferences.</li>
+<li>The browser calls <code>navigator.credentials.create()</code>. The authenticator creates the key pair and returns a credential response.</li>
+<li>The browser sends that response to the backend. A maintained WebAuthn server library verifies the challenge, expected origin, RP ID hash, credential data and signature/attestation requirements.</li>
+<li>After successful verification, store the credential ID, public key, user handle, sign-counter metadata where relevant, transports and backup flags. Enforce credential-ID uniqueness.</li>
+</ol>
+<p>For passkeys, registration should request a discoverable credential: set <code>residentKey</code> to <code>required</code> (and the legacy <code>requireResidentKey</code> compatibility value where your library requires it). Discoverable credentials let the authenticator identify the account during a username-less sign-in.</p>
+
+<h3>2. Authentication: verify a signed challenge</h3>
+<ol>
+<li>The backend creates a new, unpredictable challenge for this login attempt, binds it to the expected RP ID, origin and session context, and stores it with a short expiry.</li>
+<li>The browser calls <code>navigator.credentials.get()</code>. For username-less sign-in, the request can omit <code>allowCredentials</code> so the authenticator can offer available discoverable passkeys.</li>
+<li>The authenticator verifies the user locally when requested, then signs the challenge with the private key.</li>
+<li>The backend verifies the signature against the stored public key and checks the challenge, origin, RP ID hash, user-presence flag and any required user-verification flag.</li>
+<li>Only after all checks pass should the application create its normal authenticated session.</li>
+</ol>
+<p>Never accept a successful-looking browser response as proof by itself. The backend must verify the cryptographic assertion and consume the challenge once so it cannot be replayed.</p>
+
+<h2 id="backend">Backend checks that are not optional</h2>
+<p>The browser API does not replace server-side security. Treat the following as a release checklist, not optional hardening:</p>
+<ul>
+<li><strong>Fresh challenges:</strong> generate them with a cryptographically secure random source, make them single-use, bind them to the ceremony and expire them quickly.</li>
+<li><strong>Exact origin policy:</strong> compare the returned origin against an explicit allowlist. Do not accept arbitrary subdomains or derive trust from client-provided values.</li>
+<li><strong>RP ID validation:</strong> verify the RP ID hash and keep the configured RP ID consistent with the production domain. WebAuthn requires a secure context; use HTTPS in production.</li>
+<li><strong>Signature verification:</strong> verify the assertion using the public key stored for that credential. Also validate the credential belongs to the account being authenticated.</li>
+<li><strong>User verification policy:</strong> distinguish user presence from user verification. If policy requires PIN/biometric verification, request it and verify the returned UV flag.</li>
+<li><strong>Credential lifecycle:</strong> require recent authentication before adding or removing credentials, notify users about changes and revoke removed credentials immediately.</li>
+</ul>
+<p>Use a maintained server-side implementation such as <a href="https://simplewebauthn.dev/">SimpleWebAuthn</a> for JavaScript/TypeScript or an established library for your backend language. Do not hand-roll WebAuthn parsing or cryptographic verification. The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Passkey_Security_Cheat_Sheet.html">OWASP Passkey Security Cheat Sheet</a> provides a useful review checklist.</p>
+
+<h2 id="recovery">Account recovery is part of authentication</h2>
+<p>A passkey-only login can become a lockout system if the user loses their only authenticator. The WebAuthn specification recommends allowing multiple credentials for one account. Encourage users to register a second passkey on another device or a compatible roaming security key, and explain how synced passkeys depend on the user's credential-provider account.</p>
+<p>Do not assume every passkey is backed up. WebAuthn exposes backup-eligibility and backup-state flags; they describe whether a credential can be backed up and whether it is currently backed up. They are not a substitute for user verification, and they should not be interpreted as proof of which provider stores the credential.</p>
+<p>Recovery must be at least as carefully designed as sign-in. Use a separately protected recovery code, another registered authenticator or an identity process appropriate to the risk of the account. Avoid letting a weak email-only recovery path silently bypass a stronger passkey policy. After recovery, notify the user, review active sessions and revoke credentials that may be compromised.</p>
+
+<h2 id="rollout">A sensible rollout plan for a real product</h2>
+<ol>
+<li><strong>Start as an additional sign-in method.</strong> Let existing users add a passkey after a normal authenticated login. Keep the current login and recovery routes available while you learn from real usage.</li>
+<li><strong>Build credential management.</strong> Show friendly device labels and registration dates, allow renaming and removal, and make the consequences of deleting the last credential clear.</li>
+<li><strong>Test real device combinations.</strong> Test current browsers, iOS and Android, desktop platform authenticators, security keys, cross-device sign-in, synced credentials and the case where a user has no available passkey.</li>
+<li><strong>Monitor failures without collecting secrets.</strong> Record ceremony outcomes and useful error categories, but do not log raw challenges, full credential responses, private data or unnecessary credential identifiers.</li>
+<li><strong>Promote passwordless use gradually.</strong> Consider removing passwords only after recovery, backup credentials, support processes and account-takeover monitoring have been tested.</li>
+</ol>
+<p>For static websites hosted on GitHub Pages, the browser can display a passkey interface, but a secure implementation still needs a trusted backend to create challenges, store public keys and verify assertions. A static HTML page alone cannot safely implement a complete passkey login. That backend can be a serverless function or an authentication provider with WebAuthn support.</p>
+
+<h2 id="bottom-line">The practical takeaway</h2>
+<p>Passkeys reduce phishing and password-reuse risks when they are implemented correctly, but the hard work is not the biometric prompt. It is the server-side verification, credential-to-account binding, session creation and recovery design around it. Build those controls first, use a maintained WebAuthn library, and roll passkeys out as an additional method before making them the only way into an account.</p>
+
+<section class="sources"><h2>Primary references and further reading</h2><ul>
+<li><a href="https://www.w3.org/TR/webauthn-3/">W3C: Web Authentication (WebAuthn) Level 3</a> - normative protocol and credential requirements</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Passkeys">MDN: Passkeys</a> - browser API concepts, registration, sign-in and credential management</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Passkey_Security_Cheat_Sheet.html">OWASP: Passkey Security Cheat Sheet</a> - server verification, lifecycle and recovery guidance</li>
+<li><a href="https://developer.chrome.com/docs/identity/passkeys">Chrome for Developers: Passkeys</a> - implementation and platform guidance</li>
+</ul><p>Reviewed by the Raazim Tech editorial desk. Technical guidance checked against the linked standards and security references on December 1, 2026.</p></section>
+</article>
+<aside class="side"><strong>In this guide</strong><a href="#what">What passkeys do</a><a href="#flow">Registration and sign-in</a><a href="#backend">Backend verification</a><a href="#recovery">Account recovery</a><a href="#rollout">Rollout checklist</a><a href="#bottom-line">Key takeaway</a></aside>
+</div>
+<section class="related"><h2>Explore more from Raazim Tech</h2><a href="website-security-checklist-2026.html">Website security checklist</a><a href="secure-ai-agents.html">Securing AI agents</a><a href="pwa-manifest-service-worker-offline-guide.html">Progressive Web Apps</a><a href="../news/">Latest Tech News</a></section>
+</main>
+<footer><div class="wrap"><strong>Raazim Tech</strong><p>Practical technology insights for developers, students and businesses.</p></div></footer>
+</body>
+</html>
