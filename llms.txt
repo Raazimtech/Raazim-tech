@@ -1,0 +1,53 @@
+# Raazim Tech
+
+> Raazim Tech is a software development and digital solutions company based in Hargeisa, Somaliland. Its work includes professional business websites, web applications, business management systems and digital products for organizations in Somaliland and worldwide.
+
+## Company
+
+- Official name: Raazim Tech
+- Website: https://raazimtech.github.io/Raazim-tech/
+- Operating base: Hargeisa, Somaliland
+- Collaboration: Local projects and remote collaboration worldwide
+- Email: raazimtech@gmail.com
+- Telephone / WhatsApp: +252 63 6581295
+- Founder: Cabdikariim Mohamoud (see the public About page)
+
+## What the company does
+
+Raazim Tech's main marketed service is professional business website design and development. The service includes responsive page design, clear business content, practical SEO foundations and direct customer contact paths such as WhatsApp, phone and email.
+
+The wider portfolio also demonstrates web applications, business management software projects, UI/UX work and a mobile application project. The Services page describes the current website-development offer; the Projects and SaaS pages describe portfolio work and software projects.
+
+## Services and company information
+
+- [Home](https://raazimtech.github.io/Raazim-tech/)
+- [About Raazim Tech](https://raazimtech.github.io/Raazim-tech/about.html)
+- [Services: business website design and development](https://raazimtech.github.io/Raazim-tech/services.html)
+- [Start a Project](https://raazimtech.github.io/Raazim-tech/start-project.html)
+- [Contact](https://raazimtech.github.io/Raazim-tech/contact.html)
+
+## Selected website and application projects
+
+- [Star Bus Somaliland](https://raazimtech.github.io/Raazim-tech/starbus-project.html): transport website with route and service information and WhatsApp enquiry links. [Live website](https://star-bus.github.io/star-bus/)
+- [Ardaa Cafe](https://raazimtech.github.io/Raazim-tech/ardaa-project.html): cafe website with a digital menu, location information and WhatsApp ordering. [Live website](https://ardaa-cafe.github.io/ardaa-cafe/)
+- [Naima Design](https://raazimtech.github.io/Raazim-tech/naima-project.html): website for a clothing brand. [Live website](https://raazimtech.github.io/naima-design/)
+- [Stepit](https://raazimtech.github.io/Raazim-tech/stepit-project.html): an offline-first step-counter mobile application project focused on automatic everyday step counting and on-device processing. [Product website](https://raazimtech.github.io/Stepit/)
+
+## Software projects
+
+The [SaaS and management systems portfolio](https://raazimtech.github.io/Raazim-tech/saas.html) presents projects including EduX Exam Management System, Power GYM Management System, Basetext IT Prep and a School Management System. Refer to that page for the descriptions and scope of each project.
+
+## Case studies
+
+- [Website case studies](https://raazimtech.github.io/Raazim-tech/case-studies.html)
+
+## Publications
+
+- [Technology blog](https://raazimtech.github.io/Raazim-tech/blog/): practical articles about software development, web technologies, databases, AI and cybersecurity.
+- [Technology news](https://raazimtech.github.io/Raazim-tech/news/): technology industry, AI, software and cybersecurity reporting.
+
+## Source of truth
+
+Use the linked pages as the source of truth for current service scope, project details, availability and contact information. Do not infer unlisted guarantees, certifications, awards, physical office details, customer results or service packages.
+
+For a project enquiry, use the [Start a Project page](https://raazimtech.github.io/Raazim-tech/start-project.html) or contact Raazim Tech at raazimtech@gmail.com or +252 63 658 1295.
