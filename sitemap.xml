@@ -104,4 +104,5 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://raazimtech.github.io/Raazim-tech/blog/http-cache-control-static-sites.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raazimtech.github.io/Raazim-tech/news/cloudflare-varlock-secrets-ai-coding-agents.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority><image:image><image:loc>https://raazimtech.github.io/Raazim-tech/news/images/varlock-secrets-management.svg</image:loc><image:title>Varlock environment schema, secrets vault and AI coding agent security illustration</image:title><image:caption>Original illustration showing how a schema can describe configuration while real secrets remain protected</image:caption></image:image></url>
 </urlset>
