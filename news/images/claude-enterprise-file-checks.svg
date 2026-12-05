@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Claude Enterprise pre-storage file checks</title><desc id="d">A file upload passes from a user through an organization security endpoint, which returns an allow or deny verdict before storage.</desc>
+<rect width="1200" height="630" fill="#f4f6f8"/><rect x="42" y="42" width="1116" height="546" rx="22" fill="#fff" stroke="#dce3eb" stroke-width="2"/>
+<text x="86" y="105" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="#2876c8">RAAZIM TECH / ENTERPRISE AI SECURITY</text>
+<text x="86" y="163" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#0b1725">Check the file before it is stored</text>
+<rect x="88" y="230" width="250" height="220" rx="16" fill="#eef4fa" stroke="#cbd8e5" stroke-width="2"/>
+<rect x="172" y="267" width="82" height="100" rx="8" fill="#fff" stroke="#2876c8" stroke-width="4"/><path d="M190 290h46M190 309h46M190 328h32" stroke="#8ba8c6" stroke-width="5" stroke-linecap="round"/><path d="M226 350l13 13 22-25" fill="none" stroke="#2876c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="213" y="403" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0b1725">Member upload</text>
+<rect x="474" y="230" width="250" height="220" rx="16" fill="#f2f6f2" stroke="#cbd8d0" stroke-width="2"/>
+<path d="M599 266l57 22v45c0 40-26 62-57 78-31-16-57-38-57-78v-45z" fill="#fff" stroke="#4b8066" stroke-width="5"/><path d="M574 333l17 17 35-39" fill="none" stroke="#4b8066" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="599" y="403" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0b1725">Security endpoint</text>
+<rect x="860" y="230" width="250" height="220" rx="16" fill="#f1f4f9" stroke="#cbd8e5" stroke-width="2"/>
+<rect x="902" y="273" width="166" height="62" rx="10" fill="#e8f3ec" stroke="#4b8066" stroke-width="2"/><text x="985" y="312" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#356b50">ALLOW</text>
+<rect x="902" y="348" width="166" height="62" rx="10" fill="#f9eeee" stroke="#b65c5c" stroke-width="2"/><text x="985" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#9e4545">DENY</text>
+<text x="985" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#526174">Verdict before storage</text>
+<path d="M350 340h110m-18-14 18 14-18 14M736 340h110m-18-14 18 14-18 14" fill="none" stroke="#2876c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88" y="492" width="1022" height="56" rx="9" fill="#0b1725"/><text x="599" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">A covered upload waits for the organization's policy decision</text>
+</svg>
